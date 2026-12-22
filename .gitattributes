@@ -1,0 +1,4 @@
+# 本项目对行尾与编码敏感：
+# WinClean.ps1 必须是 UTF-8 with BOM + CRLF，否则 PowerShell 5.1 会按 GBK
+# 解码，导致中文乱码及 ParserError。禁止 Git 做任何行尾转换。
+* -text

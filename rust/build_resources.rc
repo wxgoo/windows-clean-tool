@@ -1,0 +1,36 @@
+#include <winver.h>
+
+1 ICON "assets/broom.ico"
+
+// 打赏收款码（BITMAP 资源，编译进 exe）
+101 BITMAP "assets/wechat_donate.bmp"
+102 BITMAP "assets/alipay_donate.bmp"
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 2,8,0,0
+ PRODUCTVERSION 2,8,0,0
+ FILEFLAGSMASK 0x3fL
+ FILEFLAGS 0x0L
+ FILEOS VOS__WINDOWS32
+ FILETYPE VFT_APP
+ FILESUBTYPE VFT2_UNKNOWN
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "080404B0"
+        BEGIN
+            VALUE "CompanyName", "Windows Clean Tool"
+            VALUE "FileDescription", "Windows Clean Tool v2.8 (Rust Native)"
+            VALUE "FileVersion", "2.8.0.0"
+            VALUE "InternalName", "WindowsCleanTool"
+            VALUE "LegalCopyright", "Windows Clean Tool"
+            VALUE "OriginalFilename", "WindowsCleanTool.exe"
+            VALUE "ProductName", "Windows Clean Tool"
+            VALUE "ProductVersion", "2.8.0.0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x804, 1200
+    END
+END
