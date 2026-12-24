@@ -1,6 +1,7 @@
 //! 清理模块集合
 pub mod basic;
 pub mod apps;
+pub mod junk;
 pub mod special;
 
 use crate::cleaner::{Logger, Quarantine};
@@ -57,6 +58,8 @@ pub fn run_all(ctx: &mut Context, opts: &Opts) {
     basic::run(ctx, opts);
     // 应用与组件
     apps::run(ctx, opts);
+    // 流氓/捆绑软件（360 系只保留浏览器、Win工具箱全家桶等）
+    junk::run(ctx, opts);
     // 专项清理
     special::run(ctx, opts);
 }

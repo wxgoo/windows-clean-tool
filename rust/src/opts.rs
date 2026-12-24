@@ -6,7 +6,7 @@ use std::collections::HashMap;
 pub const OPTION_SPEC: &[(&str, &str, &str, bool)] = &[
     ("skip_chat", "-SkipChat", "不动聊天记录（微信 / QQ / TIM / 企业微信）", false),
     ("keep_chat", "-KeepChatConfig", "聊天记录只删数据，保留登录配置和账号信息", false),
-    ("skip_junk", "-SkipJunk", "不卸载流氓软件（360 / 管家 / 毒霸 / 2345 等）", false),
+    ("skip_junk", "-SkipJunk", "不卸载流氓软件（360 系只保留浏览器 / Win工具箱 / 万能画报 等）", false),
     ("interactive", "-InteractiveUninstall", "卸载时逐个弹出软件自己的卸载界面（默认静默卸载）", false),
     ("skip_360", "-Skip360", "不动 360 浏览器设置（默认关后台常驻/通知等）", false),
     ("skip_cache", "-SkipCache", "不清缓存和临时文件", false),

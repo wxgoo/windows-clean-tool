@@ -167,6 +167,11 @@ fn clean_residue(ctx: &mut Context) {
         if let Ok(entries) = fs::read_dir(&root) {
             for e in entries.flatten() {
                 let name = e.file_name().to_string_lossy().to_lowercase();
+                // 保护 360 浏览器及 360 安装父目录（浏览器可能装在其下）
+                if name.contains("360") && (
+                    name == "360" || name.contains("浏览器") || name.contains("browser")
+                        || name.contains("360se") || name.contains("360chrome")
+                ) { continue; }
                 if keywords.iter().any(|k| name.contains(&k.to_lowercase())) {
                     let p = e.path();
                     if p.is_dir() {
