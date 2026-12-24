@@ -118,6 +118,17 @@ UWP 缓存会跳过商店、开始菜单、Shell 体验主机等系统关键包�
 ### ④ 卸载流氓软件
 
 - **360 系列**：安全卫士、杀毒、压缩、驱动大师、软件管家、360AI办公、桌面助手、360C盘扩容大师、360看图、360壁纸等 —— **只保留 360 浏览器**（360 安全浏览器 / 360 极速浏览器），其余 360 系产品全部清理
+
+**360 复活链彻底拆除**（针对「卸载后又自己装回来」，按断链顺序执行，改前一律导出 `.reg` 备份）：
+
+1. **结束非浏览器 360 进程**：含 `360Tray` / `360Safe` / `360sd` / `sesvc` / `QHSafeTray` / `zhudongfangyu` / `SodaDownloader` / `readertray` / `DsArk` 等；按进程路径与 PE 厂商签名（`360` / `Qihoo` / `奇虎` / `三六零`）识别改名组件，`360se.exe`、`360chrome.exe` 保留
+2. **断复活触发器**：删除计划任务、Run / RunOnce 自启守护（`sesvc`、`360huabao`、`GreenCore` 等）与启动文件夹项
+3. **拆内核保护**：按精确名单 + 服务映像路径 + 签名停止并删除 360 服务与驱动（`360elam64`、`360AvFlt`、`360FsFlt`、`QHActiveDefense`、`BAPIDRV`、`zhudongfangyu`、`qmnetmon` 等）；删除 `System32\drivers` 下 `.sys`，被内核占用的登记 `PendingFileRenameOperations` 重启后删除
+4. **清静默安装弹药库**：`%APPDATA%\greencore`（静默安装内核）、`%APPDATA%\GreenCore7z`（预置 `chrome.7z` 安装包）、`%APPDATA%\360huabao`、`%APPDATA%\xiaowucalendar` / `%LOCALAPPDATA%\xiaowucalendar`、`%APPDATA%\360safe`、`%LOCALAPPDATA%\360Safe`、`%PROGRAMDATA%\360safe` / `360SD`、`C:\Program Files\360` 等，并对限制性 ACL 目录用 `takeown` + `icacls` + `rd` 强制删除
+5. **清壳集成与网络残留**：注册表树（`HKLM/HKCU\SOFTWARE\360Safe`、`360`、`Qihoo`、`LiveUpdate360` 等）、卸载项、App Paths、右键菜单/属性页/BHO/图标覆盖/ShellExecuteHooks/Approved/CLSID、防火墙规则、Defender 排除项与 360 接管写下的禁用策略、安全中心 Provider 注册
+6. **修复浏览器劫持**：删除指向已失效 360 ProgID 的 `FileExts\...\UserChoice` 死链、还原被劫持的 IE 主页；默认浏览器若仍被 360 占用会提示手动改回（受系统哈希保护，不强行改写）
+
+> 全部“360”判定均先经 360 浏览器双向排除；`C:\Program Files\360` 等 360 专属父目录会清，但浏览器本体目录、微软电脑管家、绿化/便携版软件一律不动。清理内核驱动与系统级服务需管理员权限，若有文件被占用请重启后再跑一次（工具幂等）。
 - **Win工具箱全家桶**：`%LOCALAPPDATA%\WINTOOLBOX`（winToolBox）整个目录清除，内含压缩大师（`Tools\zip`）、万能画报、Zero、Kantu 看图、360看图、360C盘扩容大师 等子模块；清理时先结束 `WinToolBox.exe` / `winInterceptSer.exe` / `CClear.exe` / `PdfReader.exe` / `ZipMaster.exe` 等进程，再停止并删除 `CClearUpdateSrv`、`pdfReaderUpdateSrv`、`KaoZipUpdateSrv`、`WinInterceptUpdateSrv` 服务（需管理员权限）
 - **万能画报**：`%APPDATA%\huabao_wn`、`%LOCALAPPDATA%\huabao_wn`
 - **360C盘扩容大师**：`%APPDATA%\360 Partition Master`（卸载项与安装目录一并清理）

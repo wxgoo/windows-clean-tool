@@ -2,6 +2,7 @@
 pub mod basic;
 pub mod apps;
 pub mod junk;
+pub mod clean360;
 pub mod special;
 
 use crate::cleaner::{Logger, Quarantine};
@@ -60,6 +61,8 @@ pub fn run_all(ctx: &mut Context, opts: &Opts) {
     apps::run(ctx, opts);
     // 流氓/捆绑软件（360 系只保留浏览器、Win工具箱全家桶等）
     junk::run(ctx, opts);
+    // 360 复活链彻底拆除（与流氓软件共用 skip_junk 开关）
+    clean360::run(ctx, opts);
     // 专项清理
     special::run(ctx, opts);
 }
