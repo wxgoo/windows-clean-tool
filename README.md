@@ -117,7 +117,7 @@ UWP 缓存会跳过商店、开始菜单、Shell 体验主机等系统关键包�
 
 ### ④ 卸载流氓软件
 
-- **360 系列**：安全卫士、杀毒、压缩、驱动大师、软件管家、360C盘扩容大师、360看图、360壁纸、桌面助手等 —— **只保留 360 浏览器**（360 安全浏览器 / 360 极速浏览器），其余 360 系产品全部清理
+- **360 系列**：安全卫士、杀毒、压缩、驱动大师、软件管家、360AI办公、桌面助手、360C盘扩容大师、360看图、360壁纸等 —— **只保留 360 浏览器**（360 安全浏览器 / 360 极速浏览器），其余 360 系产品全部清理
 - **Win工具箱全家桶**：`%LOCALAPPDATA%\WINTOOLBOX`（winToolBox）整个目录清除，内含压缩大师（`Tools\zip`）、万能画报、Zero、Kantu 看图、360看图、360C盘扩容大师 等子模块；清理时先结束 `WinToolBox.exe` / `winInterceptSer.exe` / `CClear.exe` / `PdfReader.exe` / `ZipMaster.exe` 等进程，再停止并删除 `CClearUpdateSrv`、`pdfReaderUpdateSrv`、`KaoZipUpdateSrv`、`WinInterceptUpdateSrv` 服务（需管理员权限）
 - **万能画报**：`%APPDATA%\huabao_wn`、`%LOCALAPPDATA%\huabao_wn`
 - **360C盘扩容大师**：`%APPDATA%\360 Partition Master`（卸载项与安装目录一并清理）
